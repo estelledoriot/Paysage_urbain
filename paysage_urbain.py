@@ -80,25 +80,29 @@ def building(
             rectangle(x1 + j * 24, y1 + i * 24, 14, 14, (0, 0, 0))
 
 
+def cercle(x: int, y: int, taille: int, couleur: str | tuple) -> None:
+    """dessine un cercle
+
+    Args:
+        x (int): abscisse du début du cercle
+        y (int): ordonnée du début du cercle
+        taille (int): taille du cercle
+        couleur (str | tuple): couleur de remplissage du cercle
+    """
+    turtle.goto(x, y)
+    turtle.begin_fill()
+    turtle.color(couleur)
+    turtle.circle(taille)
+    turtle.end_fill()
+
+
 def fond():
     """ajoute une couleur de fond et dessine la lune"""
     couleur_fond = (20, 21, 30)
     turtle.bgcolor(couleur_fond)
-
-    # premier cercle de la lune
     turtle.up()
-    turtle.goto(100, 120)
-    turtle.begin_fill()
-    turtle.color("white")
-    turtle.circle(50)
-    turtle.end_fill()
-
-    # deuxième cercle de la lune
-    turtle.goto(60, 100)
-    turtle.begin_fill()
-    turtle.color(couleur_fond)
-    turtle.circle(70)
-    turtle.end_fill()
+    cercle(100, 120, 50, "white")
+    cercle(60, 100, 70, couleur_fond)
 
 
 def paysage():
@@ -106,7 +110,7 @@ def paysage():
     turtle.color("black")
     largeur_ecran = turtle.getscreen().window_width()
     x = -320
-    for i in range(15):
+    while True:
         largeur = randint(50, 120)
         if x + largeur > largeur_ecran // 2:
             break

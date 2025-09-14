@@ -1,7 +1,11 @@
 [project]
 name = "paysage-urbain"
 version = "0.1.0"
-description = "Add your description here"
+description = "Dessin de paysage urbain avec turtle"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "black>=25.1.0",
+    "isort>=6.0.1",
+    "pylint>=3.3.8",
+]
